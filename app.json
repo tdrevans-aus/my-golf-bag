@@ -7,11 +7,15 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "plugins": ["expo-router"],
+    "plugins": [
+      "expo-router"
+    ],
     "ios": {
+      "bundleIdentifier": "com.tdrevansaus.mygolfbag",
       "supportsTablet": true
     },
     "android": {
+      "package": "com.tdrevansaus.mygolfbag",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -22,6 +26,13 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "33f67ffd-4f0f-4d15-bda8-82fce3c8e594"
+      }
+    },
+    "owner": "tdrevans"
   }
 }
