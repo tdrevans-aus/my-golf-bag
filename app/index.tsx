@@ -8,11 +8,13 @@ import {
   Text,
   View,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useBag } from '../lib/BagContext';
 import { unitLabel } from '../lib/units';
 
 const CLUBS_PER_SCREEN = 14;
+const EXTRA_BOTTOM_PADDING = 12;
 
 function formatDistance(value: number | null, unit: 'yards' | 'metres') {
   if (value === null) {
@@ -25,6 +27,8 @@ export default function BagScreen() {
   const router = useRouter();
   const { clubs, unit, isLoading } = useBag();
   const [listBodyHeight, setListBodyHeight] = useState(0);
+  const insets = useSafeAreaInsets();
+  const bottomPadding = Math.max(insets.bottom, 16) + EXTRA_BOTTOM_PADDING;
 
   const rowHeight =
     listBodyHeight > 0 ? listBodyHeight / CLUBS_PER_SCREEN : undefined;
@@ -40,7 +44,7 @@ export default function BagScreen() {
   }
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { paddingBottom: bottomPadding }]}>
       <View style={styles.listCard}>
         <View style={styles.listHeader}>
           <Text style={[styles.headerCell, styles.clubColumn]}>Club</Text>
@@ -111,7 +115,6 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: 12,
     paddingTop: 8,
-    paddingBottom: 10,
   },
   centered: {
     flex: 1,

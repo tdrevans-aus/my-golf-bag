@@ -1,14 +1,16 @@
 import { Link, Stack } from 'expo-router';
 import { Pressable, Text } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { BagProvider } from '../lib/BagContext';
 
 export default function RootLayout() {
   return (
-    <BagProvider>
-      <StatusBar style="light" />
-      <Stack
+    <SafeAreaProvider>
+      <BagProvider>
+        <StatusBar style="light" />
+        <Stack
         screenOptions={{
           headerStyle: { backgroundColor: '#1B4332' },
           headerTintColor: '#FFFFFF',
@@ -35,6 +37,7 @@ export default function RootLayout() {
         <Stack.Screen name="club/[id]" options={{ title: 'Club' }} />
         <Stack.Screen name="settings" options={{ title: 'Settings' }} />
       </Stack>
-    </BagProvider>
+      </BagProvider>
+    </SafeAreaProvider>
   );
 }
