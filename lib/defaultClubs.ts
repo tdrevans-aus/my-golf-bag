@@ -14,7 +14,6 @@ export const DEFAULT_CLUB_NAMES = [
   'Gap Wedge',
   'Sand Wedge',
   'Lob Wedge',
-  'Putter',
 ];
 
 export function createDefaultClubs(): Club[] {

@@ -35,6 +35,12 @@ export async function saveBagData(data: BagData): Promise<void> {
   await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 }
 
+export async function resetBagData(): Promise<BagData> {
+  const defaults = defaultBagData();
+  await saveBagData(defaults);
+  return defaults;
+}
+
 export function convertClubsUnit(
   clubs: Club[],
   from: DistanceUnit,

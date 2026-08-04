@@ -55,6 +55,20 @@ export default function ClubScreen() {
       return;
     }
 
+    const clubId = existingClub?.id ?? `club-${Date.now()}`;
+    const duplicate = clubs.find(
+      (club) =>
+        club.id !== clubId &&
+        club.name.trim().toLowerCase() === trimmedName.toLowerCase(),
+    );
+    if (duplicate) {
+      Alert.alert(
+        'Duplicate club',
+        `"${duplicate.name}" is already in your bag. Use a different name.`,
+      );
+      return;
+    }
+
     const average = parseDistance(averageText);
     const personalBest = parseDistance(pbText);
 
@@ -73,7 +87,7 @@ export default function ClubScreen() {
       (clubs.length > 0 ? Math.max(...clubs.map((club) => club.sortOrder)) + 1 : 0);
 
     await saveClub({
-      id: existingClub?.id ?? `club-${Date.now()}`,
+      id: clubId,
       name: trimmedName,
       average,
       personalBest,
@@ -106,7 +120,10 @@ export default function ClubScreen() {
   };
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView
+      contentContainerStyle={styles.container}
+      keyboardShouldPersistTaps="handled"
+    >
       <Text style={styles.label}>Club name</Text>
       <TextInput
         style={styles.input}

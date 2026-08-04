@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from 'react';
 
-import { convertClubsUnit, loadBagData, saveBagData } from './storage';
+import { convertClubsUnit, loadBagData, resetBagData, saveBagData } from './storage';
 import type { BagData, Club, DistanceUnit } from './types';
 
 type BagContextValue = {
@@ -17,6 +17,8 @@ type BagContextValue = {
   isLoading: boolean;
   saveClub: (club: Club) => Promise<void>;
   deleteClub: (id: string) => Promise<void>;
+  reorderClubs: (orderedClubs: Club[]) => Promise<void>;
+  resetToDefaults: () => Promise<void>;
   setUnit: (unit: DistanceUnit) => Promise<void>;
 };
 
@@ -64,6 +66,22 @@ export function BagProvider({ children }: { children: ReactNode }) {
     [data, persist],
   );
 
+  const reorderClubs = useCallback(
+    async (orderedClubs: Club[]) => {
+      if (!data) {
+        return;
+      }
+
+      const clubs = orderedClubs.map((club, index) => ({
+        ...club,
+        sortOrder: index,
+      }));
+
+      await persist({ ...data, clubs });
+    },
+    [data, persist],
+  );
+
   const setUnit = useCallback(
     async (unit: DistanceUnit) => {
       if (!data || data.settings.unit === unit) {
@@ -78,6 +96,11 @@ export function BagProvider({ children }: { children: ReactNode }) {
     [data, persist],
   );
 
+  const resetToDefaults = useCallback(async () => {
+    const defaults = await resetBagData();
+    setData(defaults);
+  }, []);
+
   const value = useMemo<BagContextValue>(
     () => ({
       clubs: data?.clubs ?? [],
@@ -85,9 +108,11 @@ export function BagProvider({ children }: { children: ReactNode }) {
       isLoading: data === null,
       saveClub,
       deleteClub,
+      reorderClubs,
+      resetToDefaults,
       setUnit,
     }),
-    [data, saveClub, deleteClub, setUnit],
+    [data, saveClub, deleteClub, reorderClubs, resetToDefaults, setUnit],
   );
 
   return <BagContext.Provider value={value}>{children}</BagContext.Provider>;

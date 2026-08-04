@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useBag } from '../lib/BagContext';
 import type { DistanceUnit } from '../lib/types';
@@ -26,10 +26,27 @@ function UnitOption({
 }
 
 export default function SettingsScreen() {
-  const { unit, setUnit } = useBag();
+  const { unit, setUnit, resetToDefaults } = useBag();
 
   const handleUnitChange = (next: DistanceUnit) => {
     void setUnit(next);
+  };
+
+  const handleReset = () => {
+    Alert.alert(
+      'Reset to factory defaults?',
+      'This restores the default club list, clears all distances, and resets units to metres. This cannot be undone.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Reset',
+          style: 'destructive',
+          onPress: () => {
+            void resetToDefaults();
+          },
+        },
+      ],
+    );
   };
 
   return (
@@ -50,6 +67,16 @@ export default function SettingsScreen() {
           selected={unit === 'metres'}
           onPress={() => handleUnitChange('metres')}
         />
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.heading}>Factory reset</Text>
+        <Text style={styles.description}>
+          Start fresh with the default club list and no saved distances.
+        </Text>
+        <Pressable style={styles.resetButton} onPress={handleReset}>
+          <Text style={styles.resetButtonText}>Reset to factory defaults</Text>
+        </Pressable>
       </View>
     </View>
   );
@@ -96,5 +123,24 @@ const styles = StyleSheet.create({
   },
   optionTextSelected: {
     color: '#FFFFFF',
+  },
+  section: {
+    marginTop: 36,
+    paddingTop: 24,
+    borderTopWidth: 1,
+    borderTopColor: '#E0E8E3',
+  },
+  resetButton: {
+    borderRadius: 12,
+    paddingVertical: 16,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#E57373',
+    backgroundColor: '#FFFFFF',
+  },
+  resetButtonText: {
+    color: '#C62828',
+    fontSize: 16,
+    fontWeight: '600',
   },
 });
