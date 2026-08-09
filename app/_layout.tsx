@@ -1,12 +1,12 @@
 import 'react-native-gesture-handler';
 
-import { Alert, Pressable, View } from 'react-native';
+import { Alert, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { MaterialIcons } from '@expo/vector-icons';
-import { Link, Stack } from 'expo-router';
+import { Link, Stack, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BagProvider } from '../lib/BagContext';
 
@@ -22,6 +22,87 @@ function showHelp() {
     ].join('\n\n'),
   );
 }
+
+function HomeHeaderActions() {
+  return (
+    <View style={[styles.homeHeaderActions, styles.androidHeaderActions]}>
+      <Link href="/settings" asChild>
+        <Pressable accessibilityLabel="Settings" style={{ padding: 4, marginRight: 4 }}>
+          <MaterialIcons name="settings" size={24} color="#FFFFFF" />
+        </Pressable>
+      </Link>
+      <Pressable accessibilityLabel="Help" onPress={showHelp} style={{ padding: 4 }}>
+        <MaterialIcons name="help-outline" size={24} color="#FFFFFF" />
+      </Pressable>
+    </View>
+  );
+}
+
+function HomeHeader() {
+  const insets = useSafeAreaInsets();
+  const router = useRouter();
+
+  return (
+    <View style={[styles.homeHeader, { paddingTop: insets.top }]}>
+      <Text style={styles.homeHeaderTitle} numberOfLines={1}>
+        {APP_TITLE}
+      </Text>
+      <View style={styles.homeHeaderActions}>
+        <Pressable
+          accessibilityLabel="Settings"
+          accessibilityRole="button"
+          hitSlop={8}
+          onPress={() => router.push('/settings')}
+          style={({ pressed }) => [styles.headerIconButton, pressed && styles.headerIconButtonPressed]}
+        >
+          <MaterialIcons name="settings" size={24} color="#FFFFFF" />
+        </Pressable>
+        <Pressable
+          accessibilityLabel="Help"
+          accessibilityRole="button"
+          hitSlop={8}
+          onPress={showHelp}
+          style={({ pressed }) => [styles.headerIconButton, pressed && styles.headerIconButtonPressed]}
+        >
+          <MaterialIcons name="help-outline" size={24} color="#FFFFFF" />
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  homeHeader: {
+    backgroundColor: '#1B4332',
+    paddingHorizontal: 16,
+    paddingBottom: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
+  },
+  homeHeaderTitle: {
+    color: '#FFFFFF',
+    fontWeight: '600',
+    fontSize: 17,
+    flex: 1,
+  },
+  homeHeaderActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  androidHeaderActions: {
+    marginRight: 10,
+  },
+  headerIconButton: {
+    padding: 8,
+    borderRadius: 8,
+  },
+  headerIconButtonPressed: {
+    backgroundColor: 'rgba(255, 255, 255, 0.18)',
+  },
+});
 
 export default function RootLayout() {
   return (
@@ -41,22 +122,9 @@ export default function RootLayout() {
               name="index"
               options={{
                 title: APP_TITLE,
-                headerRight: () => (
-                  <View style={{ flexDirection: 'row', alignItems: 'center', marginRight: 10 }}>
-                    <Link href="/settings" asChild>
-                      <Pressable accessibilityLabel="Settings" style={{ padding: 4, marginRight: 4 }}>
-                        <MaterialIcons name="settings" size={24} color="#FFFFFF" />
-                      </Pressable>
-                    </Link>
-                    <Pressable
-                      accessibilityLabel="Help"
-                      onPress={showHelp}
-                      style={{ padding: 4 }}
-                    >
-                      <MaterialIcons name="help-outline" size={24} color="#FFFFFF" />
-                    </Pressable>
-                  </View>
-                ),
+                ...(Platform.OS === 'ios'
+                  ? { header: () => <HomeHeader /> }
+                  : { headerRight: () => <HomeHeaderActions /> }),
               }}
             />
             <Stack.Screen name="club/[id]" options={{ title: 'Club' }} />
