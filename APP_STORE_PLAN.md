@@ -3,9 +3,9 @@
 **Owner:** Tim  
 **PM:** Jon  
 **Engineer:** Vijay  
-**Primary ship target:** my-golf-bag (~28 Aug 2026)  
-**Parallel track:** Next Train (device testing — App Store later)  
-**Last updated:** 10 Aug 2026, 11:30am
+**Primary ship target:** Next Train iOS (widget essential)  
+**On hold:** my-golf-bag  
+**Last updated:** 12 Aug 2026, 10:15pm
 
 ---
 
@@ -13,67 +13,57 @@
 
 *Jon displays this section verbatim when you ask for the plan.*
 
-**Ship target:** my-golf-bag live ~28 Aug 2026  
-**Pre-payment gates:** 6 / 9 complete  
-**Do not pay Apple ($149) yet.**
+**Ship target:** Next Train iOS v1 (widget included)  
+**ASC / $149:** ~17 Aug (after Play closed-test weekend)  
+**Golf Bag:** on hold
 
-### MY GOLF BAG
-
-| # | Action | Owner | Target | Status |
-|---|--------|-------|--------|--------|
-| 1 | Simulator running | Vijay | — | Done |
-| 2 | Simulator QA | Tim | 11 Aug | Done |
-| 3 | Bug-fix round | Vijay | 12 Aug | Done |
-| 4 | Install on Tim's iPad | Vijay | 11 Aug | Done |
-| 5 | Test on iPad | Tim | 12 Aug | Done |
-| 6 | Install on Holly's iPhone | Vijay | 10 Aug | **In progress** |
-| 7 | Quick check on Holly's iPhone | Tim | 10 Aug | Not started |
-| 8 | Draft App Store listing | Jon | 13 Aug | Done |
-| 9 | Approve listing copy | Tim | 14 Aug | Done |
-| 10 | Screenshots (iPad + iPhone) | Tim | 15–16 Aug | Not started |
-| 11 | Confirm privacy policy URL live | Tim | 9 Aug | Done |
-| 11b | Update privacy policy email to evansappstudio@gmail.com | Vijay | Before submit | Not started |
-| 12 | Go/no-go decision | Tim | 20 Aug | Not started |
-| 13 | Pay Apple Developer ($149) | Tim | 24 Aug | Deferred |
-| 14 | Create app in App Store Connect | Tim + Jon | 24 Aug | Not started |
-| 15 | EAS iOS production build | Vijay | 25 Aug | Not started |
-| 16 | TestFlight on iPad + iPhone | Tim | 26 Aug | Not started |
-| 17 | Paste listing + metadata | Tim | 26 Aug | Not started |
-| 18 | Submit for App Review | Vijay + Tim | 27 Aug | Not started |
-| 19 | LIVE on App Store | — | 28–30 Aug | Not started |
-
-### NEXT TRAIN (parallel — device test only, App Store later)
+### MY GOLF BAG — ON HOLD
 
 | # | Action | Owner | Target | Status |
 |---|--------|-------|--------|--------|
-| NT-1 | iOS platform setup | Vijay | 10 Aug | Done |
-| NT-2 | Simulator build | Vijay | 10 Aug | Done |
-| NT-3 | Simulator QA | Tim | 10 Aug | Blocked |
-| NT-4 | Install on Holly's iPhone | Vijay | 10 Aug | Not started |
-| NT-5 | Quick check on Holly's iPhone | Tim | 10 Aug | Not started |
+| — | All tasks paused | — | — | On hold |
 
-### PRE-PAYMENT GATES
+### NEXT TRAIN iOS (PRIMARY)
+
+**Repo:** `master` + **v6 baseline** (`cursor/reminders-dialog-p1` @ 3f6feac)  
+**v1 iOS scope:** Near me + Journeys + leave-by + ads + IAP + **widget (required)** · reminders TBD  
+**Locked decisions (12 Aug):** Widget in v1 · chase Android **v6** · **no TestFlight without widget**
+
+| # | Action | Owner | Target | Status |
+|---|--------|-------|--------|--------|
+| NT-1 | Pull latest `master` + `cap:sync:ios` | Vijay | 12 Aug | Done |
+| NT-2 | Xcode signing + simulator build | Vijay | 12 Aug | Done |
+| NT-3 | Simulator smoke — Near me, journeys, leave-by | Tim | 12 Aug | Not started |
+| NT-4 | Plugin fixes (AdMob, Purchases, Geolocation) | Vijay | 12 Aug | Done |
+| NT-5 | Install on Holly's iPhone | Vijay | 12 Aug | Done |
+| NT-6 | Device smoke sign-off | Tim | 13 Aug | **In progress** |
+| NT-7 | **iOS widget (WidgetKit)** — parity with Android **v6** | Vijay | 12 Aug | Done |
+| NT-8 | Widget QA on device | Tim | 18 Aug | Not started |
+| NT-9 | iOS leave reminders (if ready) | Vijay | TBD | Optional |
+| NT-10 | Pay ASC + app record + IAP `adfree` A$3.99 | Tim | ~17 Aug | Deferred |
+| NT-11 | **TestFlight internal** — blocked until NT-7 + NT-8 pass | Vijay | After widget | Not started |
+| NT-12 | Listing + screenshots | Tim + Jon | Before TF | Not started |
+| NT-13 | App Store submit | Tim + Vijay | Post 9 Oct | Not started |
+
+**Widget spec:** `docs/widget-homescreen.md` + v6 Android behaviour · ref: `NextTrainWidgetProvider` / `CommuteSchedule` on **`cursor/reminders-dialog-p1`**
+
+### SHIP GATES (Next Train iOS)
 
 | Gate | Owner | Target | Status |
 |------|-------|--------|--------|
-| Simulator workflow verified | Tim | 11 Aug | Done |
-| No known bugs (simulator) | Tim | 11 Aug | Done |
-| Runs on Tim's iPad | Tim | 12 Aug | Done |
-| Runs on a real iPhone | Tim | 10 Aug | Not started |
-| Listing copy approved | Tim | 14 Aug | Done |
-| Support email created (evansappstudio@gmail.com) | Tim | 9 Aug | Done |
-| Screenshots captured | Tim | 15–16 Aug | Not started |
-| Privacy policy URL confirmed | Tim | 9 Aug | Done |
-| Go/no-go: ready to pay and ship | Tim | 20 Aug | Not started |
+| Core app runs on simulator | Vijay | 12 Aug | Done |
+| Core app runs on iPhone | Tim | 13 Aug | In progress |
+| **Widget works on iPhone (v6 parity)** | Vijay + Tim | 18 Aug | In progress |
+| ASC fee paid + app record | Tim | ~17 Aug | Deferred |
+| TestFlight build uploaded | Vijay | After widget QA | **Blocked** |
 
 ### NEXT UP
 
 | Priority | Action | Owner |
 |----------|--------|-------|
-| 1 | Install Golf Bag on Holly's iPhone (#6) | Vijay |
-| 2 | Quick test Golf Bag on Holly's iPhone (#7) | Tim |
-| 3 | Fix Next Train simulator issues (#NT-3) | Vijay |
-| 4 | Screenshots (#10) | Tim |
+| 1 | Device smoke (#NT-6) — app + widget on Holly's iPhone | Tim |
+| 2 | Widget QA on device (#NT-8) | Tim |
+| 3 | Simulator smoke (#NT-3) if not done | Tim |
 
 ---
 
